@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Working Style Alignment — Two Strong Approaches, Different Operating Rhythms</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --card-subtle: #1e293b;
+        --border: #26334d;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --blue: #60a5fa;
+        --blue-bg: rgba(37, 99, 235, 0.15);
+        --blue-border: rgba(96, 165, 250, 0.3);
+        --amber: #fbbf24;
+        --amber-bg: rgba(245, 158, 11, 0.14);
+        --amber-border: rgba(251, 191, 36, 0.3);
+        --green: #4ade80;
+        --green-bg: rgba(34, 197, 94, 0.14);
+        --green-border: rgba(74, 222, 128, 0.3);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-neutral { background: var(--card-subtle); color: var(--muted); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 4px 0 0;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      margin: 4px 0 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    p { margin: 0; }
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+    .lead strong { color: var(--text); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .loop-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clock-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--card-subtle);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .step strong { color: var(--text); }
+    .loop-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .loop-footer strong { color: var(--text); }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .subnote {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 600px;
+    }
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 10px 14px 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      vertical-align: top;
+      padding: 15px 16px 15px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; padding-bottom: 4px; }
+    td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      width: 22%;
+    }
+    td:nth-child(2), td:nth-child(3) { width: 39%; }
+    td strong { color: var(--text); }
+    .takeaway {
+      border-left: 4px solid var(--green);
+    }
+    .takeaway p + p {
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="card">
+      <div class="eyebrow-row">
+        <span class="badge badge-neutral">Working Style Alignment</span>
+        <span class="subnote">Same high standards · Two very different day-to-day clocks</span>
+      </div>
+      <h1>Why Our Day-to-Day Loops Keep Crossing Wires</h1>
+      <p class="lead">
+        Neither approach is wrong — they are built for completely different jobs. Friction happens when a
+        <strong>15-minute iterative product sprint</strong> and a
+        <strong>multi-day deep R&amp;D lab cycle</strong> try to share the same daily build lane.
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tab-all" onclick="showSection('all')">Full Overview</button>
+        <button class="tab-btn" id="tab-rhythm" onclick="showSection('rhythm')">1. The Two Loops</button>
+        <button class="tab-btn" id="tab-gramercy" onclick="showSection('gramercy')">2. Gramercy Pattern</button>
+        <button class="tab-btn" id="tab-mri" onclick="showSection('mri')">3. MRI AI Pattern</button>
+      </div>
+    </header>
+
+    <!-- 1. The Two Loops -->
+    <section id="sec-rhythm" class="grid-2">
+      <div class="card">
+        <div class="loop-header">
+          <div>
+            <span class="badge badge-blue">Rapid Product Loop</span>
+            <h3>Shawn &amp; Jessica's Daily Cadence</h3>
+          </div>
+          <span class="clock-pill">15–30 min turns</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num badge-blue">01</span>
+            <div><strong>Build one screen fast</strong> — put a simple working draft in front of each other right away.</div>
+          </div>
+          <div class="step">
+            <span class="step-num badge-blue">02</span>
+            <div><strong>Quick direct answer</strong> — ask one specific question (<em>"Does my UI match your backend fields?"</em>) and get a 10-minute answer.</div>
+          </div>
+          <div class="step">
+            <span class="step-num badge-blue">03</span>
+            <div><strong>Ship simple v1 same day</strong> — wire the minimum workflow a clerk or doctor can click today, then refine live.</div>
+          </div>
+        </div>
+        <div class="loop-footer">
+          <strong>Optimizes for:</strong> Fast momentum across 20+ active tracks without anyone waiting on a multi-day handoff.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="loop-header">
+          <div>
+            <span class="badge badge-amber">Deep R&amp;D Lab Loop</span>
+            <h3>Edwin's Natural Cadence</h3>
+          </div>
+          <span class="clock-pill">Multi-day deep dives</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num badge-amber">01</span>
+            <div><strong>Step back &amp; architect</strong> — reframe the whole system, build custom harnesses, and design a complete standalone solution.</div>
+          </div>
+          <div class="step">
+            <span class="step-num badge-amber">02</span>
+            <div><strong>Exhaustive offline benchmarks</strong> — test dozens of edge cases, denominators, and multi-day datasets before surfacing.</div>
+          </div>
+          <div class="step">
+            <span class="step-num badge-amber">03</span>
+            <div><strong>Present a finished package</strong> — come back with a full standalone prototype, postmortem, and custom tooling suite.</div>
+          </div>
+        </div>
+        <div class="loop-footer">
+          <strong>Optimizes for:</strong> Scientific rigor, standalone proof, and exhaustive batch evaluation.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Gramercy Pattern -->
+    <section id="sec-gramercy" class="card">
+      <div class="section-head">
+        <div>
+          <span class="badge badge-blue">Example 1 · Gramercy Insurance Posting</span>
+          <h2>Quick Backend-to-UI Check vs. Full Standalone Build &amp; Harness</h2>
+        </div>
+        <span class="subnote">Where the ask and the instinct diverged</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Touchpoint</th>
+              <th>What Shawn Was Looking For</th>
+              <th>Where Edwin's R&amp;D Instinct Went</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The UI Ask</td>
+              <td>
+                <strong>No new UI build needed:</strong> Have the model that built the EOB &amp; billing backend look at <strong>Shawn's UI</strong> and give quick feedback so Shawn could keep building it to match the backend.
+              </td>
+              <td>
+                Built a <strong>brand-new standalone UI prototype</strong> from scratch (Home, Command Center, Routines frame, Clerk Day View) instead of reviewing Shawn's screen.
+              </td>
+            </tr>
+            <tr>
+              <td>Validation Depth</td>
+              <td>
+                Once EOB matching reached <strong>98.6% accuracy (73/74 deposits)</strong>, lock it in and get the clerk reviewing real held items on screen.
+              </td>
+              <td>
+                Spent ~22 hours across 7 benchmark passes, denominator reconciliations, and queued up another full 16-day multi-layer scoreboard run.
+              </td>
+            </tr>
+            <tr>
+              <td>Tooling &amp; Process</td>
+              <td>
+                Stay inside one lightweight shared workflow so nothing slows down daily shipping.
+              </td>
+              <td>
+                Built 4 custom meta-scripts overnight (spec gates, local CI receipt mirrors, SLA trackers, status-receipt checkers) to manage the pipeline.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. MRI AI Pattern -->
+    <section id="sec-mri" class="card">
+      <div class="section-head">
+        <div>
+          <span class="badge badge-blue">Example 2 · MRI AI</span>
+          <h2>The Exact Same Pattern Showed Up Earlier on MRI AI</h2>
+        </div>
+        <span class="subnote">Algorithmic perfection vs. clinical workflow speed</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Touchpoint</th>
+              <th>Product &amp; Clinician Loop (Shawn)</th>
+              <th>Deep Research Loop (Edwin)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>What the Surgeon Needed to See</td>
+              <td>
+                Clear <strong>visual outlines on the scan</strong> + a simple screen where the spine surgeon and PA see why a level was flagged and click to confirm or adjust.
+              </td>
+              <td>
+                Brought a deep <strong>statistical benchmark deck</strong> (46 locked public scans, 5-seed ensembles, leave-one-patient-out folds, 0.83 AUC curves, 32 tested model configs, 40 check scripts).
+              </td>
+            </tr>
+            <tr>
+              <td>How Doctors Teach the System</td>
+              <td>
+                Pivoted in <strong>one afternoon</strong> to a live <strong>1-Click Doctor Playbook</strong> (<em>"Not right" → "Keep" → "By your criteria"</em>) that learns each surgeon's rules during normal visits.
+              </td>
+              <td>
+                Drafted a 3-page <strong>"40 slices in 3D Slicer"</strong> manual voxel-painting protocol so clinicians could create pixel-level masks for offline model retraining.
+              </td>
+            </tr>
+            <tr>
+              <td>Collaboration Rhythm</td>
+              <td>
+                Daily shared updates in one place so UI, viewer overlays, and clinical rules move together every afternoon.
+              </td>
+              <td>
+                8 straight days in a separate solo lab workspace tuning axial sac geometry and measurement math before surfacing results.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Takeaway -->
+    <footer class="card takeaway">
+      <span class="badge badge-green" style="margin-bottom:8px;">The Honest Takeaway</span>
+      <p style="font-size:15px; font-weight:600; color:var(--text);">
+        Impressive 0-to-1 R&amp;D depth — just a day-to-day rhythm mismatch with how Shawn &amp; Jessica run rapid, back-and-forth product builds.
+      </p>
+      <p class="subnote">
+        When Shawn asks for quick feedback on a screen he is actively building, he needs a 15-minute pass on <em>that</em> screen so he can keep moving — not a multi-day solo rebuild.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    function showSection(which) {
+      ['rhythm', 'gramercy', 'mri'].forEach(function(s) {
+        var el = document.getElementById('sec-' + s);
+        if (el) el.style.display = (which === 'all' || which === s) ? '' : 'none';
+      });
+      ['all', 'rhythm', 'gramercy', 'mri'].forEach(function(t) {
+        var btn = document.getElementById('tab-' + t);
+        if (btn) btn.className = (t === which) ? 'tab-btn active' : 'tab-btn';
+      });
+    }
+  </script>
+</body>
+</html>
